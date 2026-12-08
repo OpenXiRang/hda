@@ -1,0 +1,73 @@
+ip: hda
+contract: { aw: 8, dw: 32 }
+base: 0x10020000
+size: 0x100
+regs:
+  - name: gcap
+    offset: 0x00
+    desc: Global capabilities ({oss[15:12], iss[11:8]})
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: ver_hw
+    offset: 0x04
+    desc: HDA version ({vmaj[15:8], vmin[7:0]})
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: gctl
+    offset: 0x08
+    desc: Global control (bit0 CRST)
+    fields: [{ name: crst, bits: "0:0", sw: rw, hw: r, reset: 0 }]
+  - name: statests
+    offset: 0x0C
+    desc: Codec state change status (bit0 SDI0 present)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: intctl
+    offset: 0x20
+    desc: Interrupt control (bit31 GIE, bit0 SIE0)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: intsts
+    offset: 0x24
+    desc: Interrupt status (bit31 GIS, bit0 SIS0)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: icw
+    offset: 0x60
+    desc: Immediate command write (triggers verb execution)
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: irr
+    offset: 0x64
+    desc: Immediate response readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: ics
+    offset: 0x68
+    desc: Immediate command status (bit0 ICB, bit1 IRV)
+    fields: [{ name: val, width: 32, sw: rw, hw: w, swmod: true, wrdata: true, reset: 0 }]
+  - name: sd_ctl
+    offset: 0x80
+    desc: Stream descriptor 0 control (bit0 SRST, bit1 RUN, bit2 IOCE)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 0 }]
+  - name: sd_sts
+    offset: 0x84
+    desc: Stream descriptor 0 status (bit2 BCIS, bit5 FIFORDY)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sd_sts_clr
+    offset: 0x88
+    desc: Clear stream status W1C
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: sd_lpib
+    offset: 0x8C
+    desc: Link position in current buffer (bytes played)
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: sd_fifo
+    offset: 0x90
+    desc: Push 32-bit PCM frame into playback FIFO
+    fields: [{ name: val, width: 32, sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

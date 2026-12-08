@@ -1,0 +1,60 @@
+name: hda
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: hda-xirang-bsv
+  display_name: Intel HD Audio Controller
+  summary: Intel HDA controller supporting GCTL reset, STATESTS codec discovery, immediate verb interface, and PCM stream FIFO.
+  category: media
+  subcategories:
+  - audio
+  - hda
+  ip_family: hda
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params:
+  fifoDepth:
+    type: int
+    default: 16
+    range:
+    - 8
+    - 32
+    desc: PCM sample FIFO depth in 32-bit frames
+  streams:
+    type: int
+    default: 2
+    range:
+    - 1
+    - 4
+    desc: Number of advertised audio streams in GCAP
+features: {}
+test:
+  extra:
+  - fifoDepth: 32
+    streams: 4
+  - fifoDepth: 8
+    streams: 1
+emit:
+- kind: bsv
+  package: Hda
+  module: mkHda
+  config_type: HdaCfg
+  interface: HdaIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
